@@ -202,6 +202,8 @@ def main() -> None:
     parser.add_argument("--split", default="all", choices=["val", "heldout", "all"])
     parser.add_argument("--batch-size", type=int, default=2)
     parser.add_argument("--out", default="logs/backbone_sweep")
+    parser.add_argument("--no-merge", action="store_true",
+                        help="table only this run, ignoring earlier results on disk")
     args = parser.parse_args()
 
     cfg = load_config()
@@ -270,6 +272,25 @@ def main() -> None:
         del encoder, vision_model
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
+
+    # Fold in runs from earlier invocations so the table is cumulative: adding a
+    # backbone should not mean re-running the ones already measured under the
+    # same protocol. Keyed by (backbone, category), and THIS run wins any
+    # collision, so a re-run with a changed config replaces the stale entry.
+    if not args.no_merge:
+        seen = {(r["backbone"], r["category"]) for r in results}
+        for path in sorted(out.glob("*.json")):
+            if path.name == "summary.json":
+                continue
+            try:
+                previous = json.load(open(path))
+            except (OSError, json.JSONDecodeError):
+                continue
+            key = (previous.get("backbone"), previous.get("category"))
+            if key not in seen and previous.get("split") == args.split:
+                results.append(previous)
+                seen.add(key)
+        logger.info(f"table covers {len(results)} runs (this run plus earlier ones)")
 
     for metric, title in (
         ("image_auroc_max", "IMAGE AUROC — max aggregation (PatchCore's choice)"),
