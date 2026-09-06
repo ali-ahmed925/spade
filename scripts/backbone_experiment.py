@@ -69,18 +69,49 @@ def local_features(encoder, aggregator, images):
 
 
 @torch.no_grad()
-def fit_bank(encoder, aggregator, loader, bank, device, logger):
-    """Collect every train/good patch (capped), then build the coreset."""
-    chunks = []
+def fit_bank(encoder, aggregator, loader, bank, device, logger, max_candidates=None):
+    """Collect every train/good patch, then build the coreset.
+
+    The buffer is PRE-ALLOCATED and filled by slice rather than concatenated
+    from a list. `torch.cat` needs the source chunks and the destination alive
+    at once, so it peaks at twice the final size -- for dinov2-giant that is
+    3072-d x 438k patches = 5.4 GB steady and ~10.8 GB at the join, which is
+    where a large-backbone run would die after twenty minutes of work.
+
+    The candidate count is deliberately NOT reduced for wide features. Bank size
+    is coreset_ratio x candidates, and bank density is worth several AUROC
+    points (measured: 911 -> 3277 vectors moved screw 0.8545 -> 0.8960). Shrinking
+    the pool to save memory would confound a backbone comparison with a bank-size
+    change. Use --max-candidates only if RAM forces it, and then for every arm.
+    """
+    n_images = len(loader.dataset)
+    total = n_images * encoder.num_patches
+    keep = total if max_candidates is None else min(total, int(max_candidates))
+    gigabytes = keep * bank.feature_dim * 4 / 2**30
+    logger.info(
+        f"collecting {keep} of {total} patches at {bank.feature_dim}-d "
+        f"({gigabytes:.2f} GiB held)"
+    )
+
+    features = torch.empty(keep, bank.feature_dim, dtype=torch.float32)
+    generator = torch.Generator().manual_seed(42)
+    probability = keep / max(total, 1)
+    filled = 0
+
     for batch in loader:
-        chunks.append(local_features(encoder, aggregator, batch["image"].to(device)).float().cpu())
-    features = torch.cat(chunks).reshape(-1, bank.feature_dim)
+        chunk = local_features(
+            encoder, aggregator, batch["image"].to(device)
+        ).reshape(-1, bank.feature_dim).float().cpu()
+        if probability < 1.0:
+            mask = torch.rand(chunk.shape[0], generator=generator) < probability
+            chunk = chunk[mask]
+        room = min(chunk.shape[0], keep - filled)
+        if room <= 0:
+            continue
+        features[filled : filled + room] = chunk[:room]
+        filled += room
 
-    cap = bank.max_size * 100  # keep the candidate pool bounded like the main fit
-    if features.shape[0] > cap:
-        generator = torch.Generator().manual_seed(42)
-        features = features[torch.randperm(features.shape[0], generator=generator)[:cap]]
-
+    features = features[:filled]
     info = bank.fit(features.to(device))
     logger.info(
         f"bank: {info['selected']} of {info['candidates']} candidate patches "
@@ -120,6 +151,10 @@ def main() -> None:
     parser.add_argument("--image-size", type=int, default=None)
     parser.add_argument("--batch-size", type=int, default=2)
     parser.add_argument("--coreset-ratio", type=float, default=None)
+    parser.add_argument("--max-candidates", type=int, default=None,
+                        help="cap the candidate pool if RAM is tight; SHRINKS the "
+                             "bank proportionally, so apply it to every arm or the "
+                             "comparison is confounded")
     parser.add_argument("--json", default=None, help="write the result here")
     args = parser.parse_args()
 
@@ -228,7 +263,7 @@ def main() -> None:
     bank_info = fit_bank(
         encoder, aggregator,
         DataLoader(fit_dataset, batch_size=args.batch_size, shuffle=False),
-        bank, device, logger,
+        bank, device, logger, max_candidates=args.max_candidates,
     )
     labels, masks, maps, per_image = score_split(
         encoder, aggregator, bank,

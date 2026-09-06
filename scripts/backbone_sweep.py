@@ -56,6 +56,17 @@ from utils.metrics import compute_image_auroc, compute_pixel_auroc, compute_pro 
 CONFIGS = {
     "blip2": {"layers": (20, 30), "image_size": 518},
     "dinov2": {"layers": (6, 9), "image_size": 518},
+    # Larger DINOv2 variants, layers kept at 50%/75% depth parity so the layer
+    # choice does not become a second variable. Named entries rather than a flag
+    # so a sweep's configuration is always readable from this file.
+    "dinov2-large": {"layers": (12, 18), "image_size": 518,
+                     "model_name": "facebook/dinov2-large"},
+    "dinov2-giant": {"layers": (20, 30), "image_size": 518,
+                     "model_name": "facebook/dinov2-giant"},
+    "dinov2-giant-reg": {"layers": (20, 30), "image_size": 518,
+                         "model_name": "facebook/dinov2-with-registers-giant"},
+    "dinov2-base-reg": {"layers": (6, 9), "image_size": 518,
+                        "model_name": "facebook/dinov2-with-registers-base"},
 }
 
 ALL_CATEGORIES = [
@@ -185,7 +196,8 @@ def print_table(results, metric, title):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="BLIP-2 vs DINOv2 across MVTec")
-    parser.add_argument("--backbones", nargs="+", default=["blip2", "dinov2"])
+    parser.add_argument("--backbones", nargs="+", default=["blip2", "dinov2"],
+                        choices=sorted(CONFIGS))
     parser.add_argument("--categories", nargs="+", default=ALL_CATEGORIES)
     parser.add_argument("--split", default="all", choices=["val", "heldout", "all"])
     parser.add_argument("--batch-size", type=int, default=2)
@@ -206,7 +218,8 @@ def main() -> None:
     for backbone in args.backbones:
         conf = CONFIGS[backbone]
         logger.info(
-            f"{backbone}: layers {list(conf['layers'])} @ {conf['image_size']}px, "
+            f"{backbone} ({conf.get('model_name', 'default')}): "
+            f"layers {list(conf['layers'])} @ {conf['image_size']}px, "
             f"coreset {bank_cfg.get('coreset_ratio')}, neighbourhood {neighborhood}, "
             f"sigma {sigma}  [FIXED for every category]"
         )
@@ -217,7 +230,8 @@ def main() -> None:
         # Load the weights ONCE per backbone. Reloading BLIP-2 per category would
         # spend ~20s x 15 on nothing.
         logger.info(f"loading {backbone} ...")
-        vision_model, spec = load_vision_model(backbone)
+        family = "blip2" if backbone.startswith("blip2") else "dinov2"
+        vision_model, spec = load_vision_model(family, conf.get("model_name"))
         vision_model = vision_model.to(device).eval()
         encoder = FrozenVisionEncoder(
             vision_model, image_size=conf["image_size"],
