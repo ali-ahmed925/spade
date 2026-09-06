@@ -7,11 +7,32 @@ or hide real defects, which hurts anomaly detection performance.
 
 from torchvision import transforms
 
+from models.backbones import NORMALIZATION_STATS
+
+
+def _normalize(normalization: str) -> transforms.Normalize:
+    """Preprocessing statistics for the backbone that will consume the image.
+
+    NOT interchangeable. BLIP-2's tower was trained on CLIP statistics and
+    DINOv2's on ImageNet statistics; feeding either the other's would degrade
+    its features and make a backbone comparison meaningless. Each model gets
+    what it was trained with -- that is what makes the comparison fair, not what
+    makes it confounded.
+    """
+    if normalization not in NORMALIZATION_STATS:
+        raise ValueError(
+            f"unknown normalization {normalization!r}; "
+            f"available: {sorted(NORMALIZATION_STATS)}"
+        )
+    mean, std = NORMALIZATION_STATS[normalization]
+    return transforms.Normalize(mean=mean, std=std)
+
 
 def get_train_transforms(
     image_size: int = 224,
     use_flip: bool = False,
     use_color_jitter: bool = False,
+    normalization: str = "clip",
 ) -> transforms.Compose:
     """Training-time transforms (minimal augmentation for anomaly detection).
     
@@ -28,10 +49,7 @@ def get_train_transforms(
     transform_list = [
         transforms.Resize((image_size, image_size)),  # Required: ViT needs fixed size
         transforms.ToTensor(),
-        transforms.Normalize(
-            mean=[0.48145466, 0.4578275, 0.40821073],   # CLIP stats (required for BLIP-2)
-            std=[0.26862954, 0.26130258, 0.27577711],
-        ),
+        _normalize(normalization),
     ]
     
     # Optional augmentations (insert before ToTensor)
@@ -43,15 +61,18 @@ def get_train_transforms(
     return transforms.Compose(transform_list)
 
 
-def get_eval_transforms(image_size: int = 224) -> transforms.Compose:
-    """Evaluation-time transforms (deterministic)."""
+def get_eval_transforms(
+    image_size: int = 224, normalization: str = "clip"
+) -> transforms.Compose:
+    """Evaluation-time transforms (deterministic).
+
+    `normalization` defaults to "clip" so every existing call site keeps the
+    exact preprocessing it had.
+    """
     return transforms.Compose([
         transforms.Resize((image_size, image_size)),
         transforms.ToTensor(),
-        transforms.Normalize(
-            mean=[0.48145466, 0.4578275, 0.40821073],
-            std=[0.26862954, 0.26130258, 0.27577711],
-        ),
+        _normalize(normalization),
     ])
 
 

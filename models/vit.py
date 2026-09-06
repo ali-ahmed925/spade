@@ -27,6 +27,8 @@ are trainable.
 import torch
 import torch.nn as nn
 
+from models.backbones import BackboneSpec, get_backbone_spec
+
 
 class FrozenVisionEncoder(nn.Module):
     """Wrapper around BLIP-2's vision model with multi-layer, multi-resolution output.
@@ -43,12 +45,27 @@ class FrozenVisionEncoder(nn.Module):
         vision_model: nn.Module,
         image_size: int = 448,
         feature_layers: tuple[int, ...] | list[int] = (20, 30),
+        spec: BackboneSpec | str | None = None,
+        verify_grid: bool = True,
     ) -> None:
+        """
+        Args:
+            spec: which backbone family drives this encoder. Defaults to BLIP-2,
+                so every existing call site keeps its exact behaviour.
+            verify_grid: run one probe forward and check that the token count is
+                really n_prefix + grid**2. The prefix count is DERIVED from that
+                probe rather than assumed, because "strip the first token" is
+                wrong for a with-registers DINOv2 (5 prefix tokens) and a silent
+                off-by-four would shift every patch by one grid cell.
+        """
         super().__init__()
         self.vision_model = vision_model
         self.image_size = int(image_size)
+        self.spec = get_backbone_spec(spec) if isinstance(spec, str) else (
+            spec or get_backbone_spec("blip2")
+        )
 
-        n_blocks = len(self.vision_model.encoder.layers)
+        n_blocks = len(self.spec.blocks(self.vision_model))
         resolved = []
         for idx in feature_layers:
             i = int(idx)
@@ -67,6 +84,63 @@ class FrozenVisionEncoder(nn.Module):
         # Freeze all parameters
         for param in self.vision_model.parameters():
             param.requires_grad = False
+
+        # The grid must tile the input exactly. At 450px with patch 14 the token
+        # count is still a consistent 1 + 32*32, because the patch conv simply
+        # discards the trailing 2 pixels -- so the probe below cannot catch it.
+        # Only divisibility can.
+        if self.image_size % self.patch_size != 0:
+            raise ValueError(
+                f"image_size {self.image_size} is not divisible by patch_size "
+                f"{self.patch_size}: a {self.grid_size}x{self.grid_size} grid would "
+                f"cover only {self.grid_size * self.patch_size}px and the remaining "
+                f"{self.image_size % self.patch_size}px would be silently discarded."
+            )
+
+        # Derive the prefix-token count empirically. Anything else is a guess
+        # about CLS and register tokens that fails silently.
+        self.n_prefix_tokens = 1
+        if verify_grid:
+            self.n_prefix_tokens = self._probe_prefix_tokens()
+
+    # ── grid verification ─────────────────────────────────────────────────────
+    @torch.no_grad()
+    def _probe_prefix_tokens(self) -> int:
+        """One forward at the configured resolution; derive and check the grid.
+
+        Requirement: never silently assume the patch grid. The token count must
+        be exactly n_prefix + grid**2 with a small, plausible prefix, or the
+        configuration is wrong and must fail here rather than produce a
+        misaligned heatmap that still looks like a number.
+        """
+        device = next(self.vision_model.parameters()).device
+        dtype = next(self.vision_model.parameters()).dtype
+        probe = torch.zeros(1, 3, self.image_size, self.image_size, device=device, dtype=dtype)
+        tokens = self.spec.embed(
+            self.vision_model, probe, self.needs_interpolation
+        ).shape[1]
+
+        expected_patches = self.grid_size ** 2
+        prefix = tokens - expected_patches
+        if prefix < 0 or prefix > 8:
+            raise ValueError(
+                f"{self.spec.name} at {self.image_size}px emitted {tokens} tokens, "
+                f"but a {self.grid_size}x{self.grid_size} grid needs "
+                f"{expected_patches} patches plus a small prefix. Got a prefix of "
+                f"{prefix}. Check that image_size is divisible by patch_size "
+                f"({self.image_size} / {self.patch_size}) and that the model is "
+                "the one the config names."
+            )
+        return prefix
+
+    def strip_prefix(self, hidden: torch.Tensor) -> torch.Tensor:
+        """(B, prefix + N, D) -> (B, N, D), using the DERIVED prefix count.
+
+        A hardcoded `[:, 1:, :]` is correct for BLIP-2 and for plain DINOv2, and
+        silently wrong for a with-registers DINOv2, which carries 4 register
+        tokens after CLS.
+        """
+        return hidden[:, self.n_prefix_tokens :, :]
 
     # ── geometry ──────────────────────────────────────────────────────────────
     @property
@@ -129,20 +203,21 @@ class FrozenVisionEncoder(nn.Module):
                 "must match vit.image_size in config/model.yaml."
             )
 
-        # Position embeddings are pretrained for 224; interpolate bicubically for
-        # any other resolution (native support in Blip2VisionEmbeddings).
-        hidden = self.vision_model.embeddings(
-            pixel_values, interpolate_pos_encoding=self.needs_interpolation
+        # Position embeddings are pretrained for 224 and interpolated for any
+        # other resolution: BLIP-2 takes an explicit flag, DINOv2 does it from
+        # the input size on its own.
+        hidden = self.spec.embed(
+            self.vision_model, pixel_values, self.needs_interpolation
         )
 
         wanted = set(self.feature_layers) if return_layers else set()
         taps: dict[int, torch.Tensor] = {}
-        for i, block in enumerate(self.vision_model.encoder.layers):
+        for i, block in enumerate(self.spec.blocks(self.vision_model)):
             hidden = block(hidden)
             if i in wanted:
                 taps[i] = hidden
 
-        final = self.vision_model.post_layernorm(hidden)
+        final = self.spec.final_norm(self.vision_model)(hidden)
         if not return_layers:
             return final
         return {"final": final, "layers": [taps[i] for i in self.feature_layers]}

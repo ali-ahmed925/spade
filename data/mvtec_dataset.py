@@ -53,6 +53,7 @@ class MVTecDataset(Dataset):
         use_flip: bool = False,
         use_color_jitter: bool = False,
         synthetic_cfg: dict | None = None,  # Config dict for synthetic parameters
+        normalization: str = "clip",  # "clip" for BLIP-2, "imagenet" for DINOv2
     ) -> None:
         super().__init__()
         assert split in ("train", "test"), f"Unknown split: {split}"
@@ -94,10 +95,17 @@ class MVTecDataset(Dataset):
             self.synthetic_method = None
             self.available_methods = []
 
+        # Preprocessing must match the backbone that will consume the image.
+        # BLIP-2 was trained on CLIP statistics, DINOv2 on ImageNet ones; the
+        # default keeps every existing call site unchanged.
+        self.normalization = normalization
         self.transform = (
-            get_train_transforms(image_size, use_flip=self._use_flip, use_color_jitter=self._use_color_jitter)
+            get_train_transforms(
+                image_size, use_flip=self._use_flip,
+                use_color_jitter=self._use_color_jitter, normalization=normalization,
+            )
             if split == "train"
-            else get_eval_transforms(image_size)
+            else get_eval_transforms(image_size, normalization=normalization)
         )
 
         self.image_paths: list[str] = []

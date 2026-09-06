@@ -240,7 +240,10 @@ class SPADE(nn.Module):
         """
         encoded = self.vision_encoder(images, return_layers=True)
         final_hidden = encoded["final"]                       # (B, 1+N, D)
-        layer_patches = [h[:, 1:, :] for h in encoded["layers"]]
+        # Derived prefix count, not a hardcoded 1: a with-registers DINOv2 carries
+        # 4 register tokens after CLS, and dropping only one would shift every
+        # patch by four grid cells without erroring.
+        layer_patches = [self.vision_encoder.strip_prefix(h) for h in encoded["layers"]]
 
         # Fused local appearance across scales.
         fused = self.fusion(layer_patches)                    # (B, N, F)
