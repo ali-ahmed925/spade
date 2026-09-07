@@ -1,0 +1,777 @@
+{
+  "config": {
+    "category": "cable",
+    "backbone": "dinov2",
+    "model_name": "facebook/dinov2-with-registers-base",
+    "layers": [
+      6,
+      9
+    ],
+    "image_size": 224,
+    "split": "heldout",
+    "batch_size": 2,
+    "max_train_images": 12,
+    "tau": 0.95,
+    "min_sep": 3,
+    "k_alt": 64,
+    "tol": 2.0,
+    "json": "/tmp/claude-1000/-home-owais-spade/c4ac1c60-b9f0-4687-bdcb-9726458be88a/scratchpad/smoke.json"
+  },
+  "rows": [
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 18.54703712463379,
+      "gate_rate": 0.7578125,
+      "median_disp": 0.0,
+      "inlier_frac": 1.0,
+      "null_inlier_frac": 0.07216494530439377,
+      "outlier_frac": 0.0
+    },
+    {
+      "defect": "poke_insulation",
+      "label": 1,
+      "distance": 19.228347778320312,
+      "gate_rate": 0.77734375,
+      "median_disp": 1.0,
+      "inlier_frac": 1.0,
+      "null_inlier_frac": 0.07537688314914703,
+      "outlier_frac": 0.0
+    },
+    {
+      "defect": "cut_outer_insulation",
+      "label": 1,
+      "distance": 19.80181121826172,
+      "gate_rate": 0.78125,
+      "median_disp": 0.0,
+      "inlier_frac": 0.9850000143051147,
+      "null_inlier_frac": 0.07500000298023224,
+      "outlier_frac": 0.014999985694885254
+    },
+    {
+      "defect": "bent_wire",
+      "label": 1,
+      "distance": 24.25887107849121,
+      "gate_rate": 0.71484375,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9289617538452148,
+      "null_inlier_frac": 0.0765027329325676,
+      "outlier_frac": 0.07103824615478516
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 13.894438743591309,
+      "gate_rate": 0.84765625,
+      "median_disp": 0.0,
+      "inlier_frac": 1.0,
+      "null_inlier_frac": 0.036866359412670135,
+      "outlier_frac": 0.0
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 16.493087768554688,
+      "gate_rate": 0.80078125,
+      "median_disp": 1.0,
+      "inlier_frac": 0.995121955871582,
+      "null_inlier_frac": 0.0731707289814949,
+      "outlier_frac": 0.004878044128417969
+    },
+    {
+      "defect": "cut_inner_insulation",
+      "label": 1,
+      "distance": 17.195070266723633,
+      "gate_rate": 0.79296875,
+      "median_disp": 0.0,
+      "inlier_frac": 1.0,
+      "null_inlier_frac": 0.07389162480831146,
+      "outlier_frac": 0.0
+    },
+    {
+      "defect": "combined",
+      "label": 1,
+      "distance": 26.507938385009766,
+      "gate_rate": 0.75390625,
+      "median_disp": 1.0,
+      "inlier_frac": 1.0,
+      "null_inlier_frac": 0.07253886014223099,
+      "outlier_frac": 0.0
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 14.789794921875,
+      "gate_rate": 0.82421875,
+      "median_disp": 0.0,
+      "inlier_frac": 0.9952606558799744,
+      "null_inlier_frac": 0.07109005004167557,
+      "outlier_frac": 0.004739344120025635
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 14.095947265625,
+      "gate_rate": 0.7890625,
+      "median_disp": 0.0,
+      "inlier_frac": 1.0,
+      "null_inlier_frac": 0.09405940771102905,
+      "outlier_frac": 0.0
+    },
+    {
+      "defect": "combined",
+      "label": 1,
+      "distance": 20.8837833404541,
+      "gate_rate": 0.796875,
+      "median_disp": 0.0,
+      "inlier_frac": 0.9607843160629272,
+      "null_inlier_frac": 0.06372549384832382,
+      "outlier_frac": 0.039215683937072754
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 14.302048683166504,
+      "gate_rate": 0.8671875,
+      "median_disp": 0.0,
+      "inlier_frac": 0.9954954981803894,
+      "null_inlier_frac": 0.09459459781646729,
+      "outlier_frac": 0.004504501819610596
+    },
+    {
+      "defect": "bent_wire",
+      "label": 1,
+      "distance": 21.394868850708008,
+      "gate_rate": 0.80078125,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9804878234863281,
+      "null_inlier_frac": 0.09756097197532654,
+      "outlier_frac": 0.019512176513671875
+    },
+    {
+      "defect": "cut_inner_insulation",
+      "label": 1,
+      "distance": 19.76121711730957,
+      "gate_rate": 0.81640625,
+      "median_disp": 0.0,
+      "inlier_frac": 1.0,
+      "null_inlier_frac": 0.057416267693042755,
+      "outlier_frac": 0.0
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 14.96035385131836,
+      "gate_rate": 0.72265625,
+      "median_disp": 0.0,
+      "inlier_frac": 0.9945945739746094,
+      "null_inlier_frac": 0.08648648858070374,
+      "outlier_frac": 0.005405426025390625
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 14.477116584777832,
+      "gate_rate": 0.8046875,
+      "median_disp": 0.0,
+      "inlier_frac": 1.0,
+      "null_inlier_frac": 0.058252427726984024,
+      "outlier_frac": 0.0
+    },
+    {
+      "defect": "missing_cable",
+      "label": 1,
+      "distance": 26.75766944885254,
+      "gate_rate": 0.84375,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9768518805503845,
+      "null_inlier_frac": 0.0555555559694767,
+      "outlier_frac": 0.02314811944961548
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 13.974464416503906,
+      "gate_rate": 0.76953125,
+      "median_disp": 0.0,
+      "inlier_frac": 1.0,
+      "null_inlier_frac": 0.06598984450101852,
+      "outlier_frac": 0.0
+    },
+    {
+      "defect": "missing_wire",
+      "label": 1,
+      "distance": 18.646310806274414,
+      "gate_rate": 0.80078125,
+      "median_disp": 0.0,
+      "inlier_frac": 0.9804878234863281,
+      "null_inlier_frac": 0.0585365854203701,
+      "outlier_frac": 0.019512176513671875
+    },
+    {
+      "defect": "missing_wire",
+      "label": 1,
+      "distance": 19.25558853149414,
+      "gate_rate": 0.734375,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9680851101875305,
+      "null_inlier_frac": 0.058510638773441315,
+      "outlier_frac": 0.03191488981246948
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 15.065939903259277,
+      "gate_rate": 0.80078125,
+      "median_disp": 0.0,
+      "inlier_frac": 0.9902439117431641,
+      "null_inlier_frac": 0.08780487626791,
+      "outlier_frac": 0.009756088256835938
+    },
+    {
+      "defect": "bent_wire",
+      "label": 1,
+      "distance": 21.64679718017578,
+      "gate_rate": 0.7734375,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9898989796638489,
+      "null_inlier_frac": 0.1111111119389534,
+      "outlier_frac": 0.010101020336151123
+    },
+    {
+      "defect": "cable_swap",
+      "label": 1,
+      "distance": 16.266803741455078,
+      "gate_rate": 0.765625,
+      "median_disp": 1.0,
+      "inlier_frac": 0.954081654548645,
+      "null_inlier_frac": 0.07653061300516129,
+      "outlier_frac": 0.04591834545135498
+    },
+    {
+      "defect": "missing_cable",
+      "label": 1,
+      "distance": 29.160581588745117,
+      "gate_rate": 0.78125,
+      "median_disp": 0.0,
+      "inlier_frac": 0.9950000047683716,
+      "null_inlier_frac": 0.0949999988079071,
+      "outlier_frac": 0.004999995231628418
+    },
+    {
+      "defect": "missing_cable",
+      "label": 1,
+      "distance": 26.822961807250977,
+      "gate_rate": 0.71875,
+      "median_disp": 0.0,
+      "inlier_frac": 0.9945651888847351,
+      "null_inlier_frac": 0.07608695328235626,
+      "outlier_frac": 0.005434811115264893
+    },
+    {
+      "defect": "bent_wire",
+      "label": 1,
+      "distance": 19.939926147460938,
+      "gate_rate": 0.80859375,
+      "median_disp": 0.0,
+      "inlier_frac": 1.0,
+      "null_inlier_frac": 0.07729468494653702,
+      "outlier_frac": 0.0
+    },
+    {
+      "defect": "cable_swap",
+      "label": 1,
+      "distance": 18.75271224975586,
+      "gate_rate": 0.7109375,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9835164546966553,
+      "null_inlier_frac": 0.05494505539536476,
+      "outlier_frac": 0.016483545303344727
+    },
+    {
+      "defect": "cut_inner_insulation",
+      "label": 1,
+      "distance": 18.65395736694336,
+      "gate_rate": 0.7734375,
+      "median_disp": 0.0,
+      "inlier_frac": 0.9898989796638489,
+      "null_inlier_frac": 0.06565656512975693,
+      "outlier_frac": 0.010101020336151123
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 15.922783851623535,
+      "gate_rate": 0.83984375,
+      "median_disp": 0.0,
+      "inlier_frac": 0.9860464930534363,
+      "null_inlier_frac": 0.09302325546741486,
+      "outlier_frac": 0.01395350694656372
+    },
+    {
+      "defect": "missing_wire",
+      "label": 1,
+      "distance": 22.53371238708496,
+      "gate_rate": 0.83984375,
+      "median_disp": 0.0,
+      "inlier_frac": 1.0,
+      "null_inlier_frac": 0.0651162788271904,
+      "outlier_frac": 0.0
+    },
+    {
+      "defect": "bent_wire",
+      "label": 1,
+      "distance": 22.904916763305664,
+      "gate_rate": 0.73828125,
+      "median_disp": 0.0,
+      "inlier_frac": 1.0,
+      "null_inlier_frac": 0.10052909702062607,
+      "outlier_frac": 0.0
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 14.905406951904297,
+      "gate_rate": 0.83203125,
+      "median_disp": 0.0,
+      "inlier_frac": 0.9953051805496216,
+      "null_inlier_frac": 0.08920187503099442,
+      "outlier_frac": 0.004694819450378418
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 14.082958221435547,
+      "gate_rate": 0.796875,
+      "median_disp": 0.0,
+      "inlier_frac": 1.0,
+      "null_inlier_frac": 0.10784313827753067,
+      "outlier_frac": 0.0
+    },
+    {
+      "defect": "bent_wire",
+      "label": 1,
+      "distance": 23.733470916748047,
+      "gate_rate": 0.875,
+      "median_disp": 0.0,
+      "inlier_frac": 1.0,
+      "null_inlier_frac": 0.0892857164144516,
+      "outlier_frac": 0.0
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 14.300110816955566,
+      "gate_rate": 0.76953125,
+      "median_disp": 0.0,
+      "inlier_frac": 1.0,
+      "null_inlier_frac": 0.055837564170360565,
+      "outlier_frac": 0.0
+    },
+    {
+      "defect": "cut_outer_insulation",
+      "label": 1,
+      "distance": 16.709606170654297,
+      "gate_rate": 0.83984375,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9674418568611145,
+      "null_inlier_frac": 0.08837209641933441,
+      "outlier_frac": 0.0325581431388855
+    },
+    {
+      "defect": "missing_cable",
+      "label": 1,
+      "distance": 26.213058471679688,
+      "gate_rate": 0.73828125,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9788359999656677,
+      "null_inlier_frac": 0.08465608209371567,
+      "outlier_frac": 0.021164000034332275
+    },
+    {
+      "defect": "cut_outer_insulation",
+      "label": 1,
+      "distance": 23.499290466308594,
+      "gate_rate": 0.80078125,
+      "median_disp": 1.0,
+      "inlier_frac": 0.995121955871582,
+      "null_inlier_frac": 0.024390242993831635,
+      "outlier_frac": 0.004878044128417969
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 17.771018981933594,
+      "gate_rate": 0.81640625,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9904305934906006,
+      "null_inlier_frac": 0.05263157933950424,
+      "outlier_frac": 0.009569406509399414
+    },
+    {
+      "defect": "cut_inner_insulation",
+      "label": 1,
+      "distance": 16.65084457397461,
+      "gate_rate": 0.7890625,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9950494766235352,
+      "null_inlier_frac": 0.09900990128517151,
+      "outlier_frac": 0.004950523376464844
+    },
+    {
+      "defect": "missing_wire",
+      "label": 1,
+      "distance": 21.91172218322754,
+      "gate_rate": 0.7578125,
+      "median_disp": 0.0,
+      "inlier_frac": 1.0,
+      "null_inlier_frac": 0.05670103058218956,
+      "outlier_frac": 0.0
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 14.7995023727417,
+      "gate_rate": 0.86328125,
+      "median_disp": 0.0,
+      "inlier_frac": 1.0,
+      "null_inlier_frac": 0.09954751282930374,
+      "outlier_frac": 0.0
+    },
+    {
+      "defect": "poke_insulation",
+      "label": 1,
+      "distance": 24.2226505279541,
+      "gate_rate": 0.796875,
+      "median_disp": 1.0,
+      "inlier_frac": 1.0,
+      "null_inlier_frac": 0.12254901975393295,
+      "outlier_frac": 0.0
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 14.374212265014648,
+      "gate_rate": 0.859375,
+      "median_disp": 0.0,
+      "inlier_frac": 1.0,
+      "null_inlier_frac": 0.059090908616781235,
+      "outlier_frac": 0.0
+    },
+    {
+      "defect": "cut_outer_insulation",
+      "label": 1,
+      "distance": 21.343446731567383,
+      "gate_rate": 0.7109375,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9395604133605957,
+      "null_inlier_frac": 0.06593406945466995,
+      "outlier_frac": 0.0604395866394043
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 15.00914478302002,
+      "gate_rate": 0.83984375,
+      "median_disp": 0.0,
+      "inlier_frac": 1.0,
+      "null_inlier_frac": 0.08837209641933441,
+      "outlier_frac": 0.0
+    },
+    {
+      "defect": "cut_inner_insulation",
+      "label": 1,
+      "distance": 18.449129104614258,
+      "gate_rate": 0.8125,
+      "median_disp": 0.0,
+      "inlier_frac": 0.995192289352417,
+      "null_inlier_frac": 0.04326923191547394,
+      "outlier_frac": 0.004807710647583008
+    },
+    {
+      "defect": "cut_outer_insulation",
+      "label": 1,
+      "distance": 18.3814640045166,
+      "gate_rate": 0.6796875,
+      "median_disp": 1.0,
+      "inlier_frac": 0.959770143032074,
+      "null_inlier_frac": 0.13793103396892548,
+      "outlier_frac": 0.040229856967926025
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 15.265121459960938,
+      "gate_rate": 0.83203125,
+      "median_disp": 0.0,
+      "inlier_frac": 0.9906103014945984,
+      "null_inlier_frac": 0.06572769582271576,
+      "outlier_frac": 0.009389698505401611
+    },
+    {
+      "defect": "cut_inner_insulation",
+      "label": 1,
+      "distance": 19.820220947265625,
+      "gate_rate": 0.7578125,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9484536051750183,
+      "null_inlier_frac": 0.07731958478689194,
+      "outlier_frac": 0.05154639482498169
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 15.9472017288208,
+      "gate_rate": 0.78515625,
+      "median_disp": 0.0,
+      "inlier_frac": 0.9751243591308594,
+      "null_inlier_frac": 0.05472636967897415,
+      "outlier_frac": 0.024875640869140625
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 15.941034317016602,
+      "gate_rate": 0.7890625,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9801980257034302,
+      "null_inlier_frac": 0.059405941516160965,
+      "outlier_frac": 0.019801974296569824
+    },
+    {
+      "defect": "missing_cable",
+      "label": 1,
+      "distance": 29.234172821044922,
+      "gate_rate": 0.5,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9453125,
+      "null_inlier_frac": 0.03125,
+      "outlier_frac": 0.0546875
+    },
+    {
+      "defect": "cable_swap",
+      "label": 1,
+      "distance": 15.710317611694336,
+      "gate_rate": 0.80078125,
+      "median_disp": 0.0,
+      "inlier_frac": 0.9853658676147461,
+      "null_inlier_frac": 0.07804878056049347,
+      "outlier_frac": 0.014634132385253906
+    },
+    {
+      "defect": "cut_outer_insulation",
+      "label": 1,
+      "distance": 25.696170806884766,
+      "gate_rate": 0.65625,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9285714030265808,
+      "null_inlier_frac": 0.095238097012043,
+      "outlier_frac": 0.07142859697341919
+    },
+    {
+      "defect": "poke_insulation",
+      "label": 1,
+      "distance": 19.64139175415039,
+      "gate_rate": 0.7578125,
+      "median_disp": 0.0,
+      "inlier_frac": 0.9948453903198242,
+      "null_inlier_frac": 0.0670103058218956,
+      "outlier_frac": 0.005154609680175781
+    },
+    {
+      "defect": "missing_cable",
+      "label": 1,
+      "distance": 26.990636825561523,
+      "gate_rate": 0.80078125,
+      "median_disp": 0.0,
+      "inlier_frac": 0.995121955871582,
+      "null_inlier_frac": 0.10731707513332367,
+      "outlier_frac": 0.004878044128417969
+    },
+    {
+      "defect": "cut_inner_insulation",
+      "label": 1,
+      "distance": 18.380584716796875,
+      "gate_rate": 0.83984375,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9767441749572754,
+      "null_inlier_frac": 0.0651162788271904,
+      "outlier_frac": 0.02325582504272461
+    },
+    {
+      "defect": "poke_insulation",
+      "label": 1,
+      "distance": 14.458170890808105,
+      "gate_rate": 0.75,
+      "median_disp": 0.0,
+      "inlier_frac": 0.9947916865348816,
+      "null_inlier_frac": 0.0885416641831398,
+      "outlier_frac": 0.005208313465118408
+    },
+    {
+      "defect": "bent_wire",
+      "label": 1,
+      "distance": 21.63409423828125,
+      "gate_rate": 0.859375,
+      "median_disp": 0.0,
+      "inlier_frac": 0.9909090995788574,
+      "null_inlier_frac": 0.08181817829608917,
+      "outlier_frac": 0.009090900421142578
+    },
+    {
+      "defect": "cut_outer_insulation",
+      "label": 1,
+      "distance": 22.113996505737305,
+      "gate_rate": 0.74609375,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9790576100349426,
+      "null_inlier_frac": 0.026178009808063507,
+      "outlier_frac": 0.020942389965057373
+    },
+    {
+      "defect": "missing_wire",
+      "label": 1,
+      "distance": 18.425125122070312,
+      "gate_rate": 0.78515625,
+      "median_disp": 0.0,
+      "inlier_frac": 0.9900497794151306,
+      "null_inlier_frac": 0.06965173780918121,
+      "outlier_frac": 0.009950220584869385
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 15.567717552185059,
+      "gate_rate": 0.8671875,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9954954981803894,
+      "null_inlier_frac": 0.10810811072587967,
+      "outlier_frac": 0.004504501819610596
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 15.215453147888184,
+      "gate_rate": 0.82421875,
+      "median_disp": 0.0,
+      "inlier_frac": 1.0,
+      "null_inlier_frac": 0.061611372977495193,
+      "outlier_frac": 0.0
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 18.616668701171875,
+      "gate_rate": 0.88671875,
+      "median_disp": 0.0,
+      "inlier_frac": 0.9823788404464722,
+      "null_inlier_frac": 0.08370044082403183,
+      "outlier_frac": 0.017621159553527832
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 16.44099235534668,
+      "gate_rate": 0.84765625,
+      "median_disp": 0.0,
+      "inlier_frac": 0.9953917264938354,
+      "null_inlier_frac": 0.0552995391190052,
+      "outlier_frac": 0.004608273506164551
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 16.429662704467773,
+      "gate_rate": 0.82421875,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9952606558799744,
+      "null_inlier_frac": 0.07109005004167557,
+      "outlier_frac": 0.004739344120025635
+    },
+    {
+      "defect": "missing_cable",
+      "label": 1,
+      "distance": 29.058818817138672,
+      "gate_rate": 0.66796875,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9766082167625427,
+      "null_inlier_frac": 0.09941520541906357,
+      "outlier_frac": 0.023391783237457275
+    },
+    {
+      "defect": "poke_insulation",
+      "label": 1,
+      "distance": 21.570045471191406,
+      "gate_rate": 0.78515625,
+      "median_disp": 1.0,
+      "inlier_frac": 1.0,
+      "null_inlier_frac": 0.1094527393579483,
+      "outlier_frac": 0.0
+    },
+    {
+      "defect": "cable_swap",
+      "label": 1,
+      "distance": 16.510974884033203,
+      "gate_rate": 0.8671875,
+      "median_disp": 0.0,
+      "inlier_frac": 0.9819819927215576,
+      "null_inlier_frac": 0.0810810774564743,
+      "outlier_frac": 0.018018007278442383
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 15.96502685546875,
+      "gate_rate": 0.828125,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9905660152435303,
+      "null_inlier_frac": 0.08490566164255142,
+      "outlier_frac": 0.009433984756469727
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 15.22839641571045,
+      "gate_rate": 0.80859375,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9951691031455994,
+      "null_inlier_frac": 0.04830917716026306,
+      "outlier_frac": 0.004830896854400635
+    },
+    {
+      "defect": "cable_swap",
+      "label": 1,
+      "distance": 19.191234588623047,
+      "gate_rate": 0.71875,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9347826242446899,
+      "null_inlier_frac": 0.07608695328235626,
+      "outlier_frac": 0.06521737575531006
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 16.527589797973633,
+      "gate_rate": 0.8203125,
+      "median_disp": 1.0,
+      "inlier_frac": 0.9857142567634583,
+      "null_inlier_frac": 0.08095238357782364,
+      "outlier_frac": 0.014285743236541748
+    },
+    {
+      "defect": "good",
+      "label": 0,
+      "distance": 15.986673355102539,
+      "gate_rate": 0.83984375,
+      "median_disp": 0.0,
+      "inlier_frac": 1.0,
+      "null_inlier_frac": 0.07441860437393188,
+      "outlier_frac": 0.0
+    }
+  ],
+  "precondition": {
+    "inlier": 0.9942802548408508,
+    "null": 0.07447610013186931
+  },
+  "corr_distance_composition": 0.3059304345289908
+}

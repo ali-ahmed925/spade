@@ -1,0 +1,77 @@
+[2026-09-07 13:04:39] corr INFO:     category         cable
+[2026-09-07 13:04:39] corr INFO:     model            facebook/dinov2-with-registers-base
+[2026-09-07 13:04:39] corr INFO:     layers           [6, 9]
+[2026-09-07 13:04:39] corr INFO:     image_size       224
+[2026-09-07 13:04:39] corr INFO:     grid             16x16
+[2026-09-07 13:04:39] corr INFO:     patches          256
+[2026-09-07 13:04:39] corr INFO:     dim              1536
+[2026-09-07 13:04:39] corr INFO:     bank             FULL (no coreset)
+[2026-09-07 13:04:39] corr INFO:     tau              0.95
+[2026-09-07 13:04:39] corr INFO:     min_sep          3
+[2026-09-07 13:04:39] corr INFO:     tol              2.0
+[2026-09-07 13:04:39] corr INFO: train/good 12, test 75
+[2026-09-07 13:04:39] corr INFO: full bank: 3072 patches at 1536-d (0.02 GiB, held on CPU)
+[2026-09-07 13:04:53] corr INFO: bank ready: (3072, 1536) in 14s
+[2026-09-07 13:04:55] corr INFO:   scored 2/75
+[2026-09-07 13:04:58] corr INFO:   scored 4/75
+[2026-09-07 13:05:00] corr INFO:   scored 6/75
+[2026-09-07 13:05:02] corr INFO:   scored 8/75
+[2026-09-07 13:05:05] corr INFO:   scored 10/75
+[2026-09-07 13:05:07] corr INFO:   scored 12/75
+[2026-09-07 13:05:09] corr INFO:   scored 14/75
+[2026-09-07 13:05:12] corr INFO:   scored 16/75
+[2026-09-07 13:05:14] corr INFO:   scored 18/75
+[2026-09-07 13:05:16] corr INFO:   scored 20/75
+[2026-09-07 13:05:21] corr INFO:   scored 22/75
+[2026-09-07 13:05:23] corr INFO:   scored 24/75
+[2026-09-07 13:05:26] corr INFO:   scored 26/75
+[2026-09-07 13:05:28] corr INFO:   scored 28/75
+[2026-09-07 13:05:31] corr INFO:   scored 30/75
+[2026-09-07 13:05:33] corr INFO:   scored 32/75
+[2026-09-07 13:05:35] corr INFO:   scored 34/75
+[2026-09-07 13:05:38] corr INFO:   scored 36/75
+[2026-09-07 13:05:40] corr INFO:   scored 38/75
+[2026-09-07 13:05:42] corr INFO:   scored 40/75
+[2026-09-07 13:05:45] corr INFO:   scored 42/75
+[2026-09-07 13:05:47] corr INFO:   scored 44/75
+[2026-09-07 13:05:50] corr INFO:   scored 46/75
+[2026-09-07 13:05:52] corr INFO:   scored 48/75
+[2026-09-07 13:05:54] corr INFO:   scored 50/75
+[2026-09-07 13:05:57] corr INFO:   scored 52/75
+[2026-09-07 13:05:59] corr INFO:   scored 54/75
+[2026-09-07 13:06:02] corr INFO:   scored 56/75
+[2026-09-07 13:06:04] corr INFO:   scored 58/75
+[2026-09-07 13:06:06] corr INFO:   scored 60/75
+[2026-09-07 13:06:09] corr INFO:   scored 62/75
+[2026-09-07 13:06:11] corr INFO:   scored 64/75
+[2026-09-07 13:06:13] corr INFO:   scored 66/75
+[2026-09-07 13:06:16] corr INFO:   scored 68/75
+[2026-09-07 13:06:18] corr INFO:   scored 70/75
+[2026-09-07 13:06:20] corr INFO:   scored 72/75
+[2026-09-07 13:06:23] corr INFO:   scored 74/75
+[2026-09-07 13:06:24] corr INFO:   scored 75/75
+[2026-09-07 13:06:24] corr INFO: ================================================================
+[2026-09-07 13:06:24] corr INFO: STEP 2  PRECONDITION (normal test images only)
+[2026-09-07 13:06:24] corr INFO:   normal images          30
+[2026-09-07 13:06:24] corr INFO:   gate rate              0.8185
+[2026-09-07 13:06:24] corr INFO:   median |displacement|  0.27 patches
+[2026-09-07 13:06:24] corr INFO:   inlier fraction        0.9943
+[2026-09-07 13:06:24] corr INFO:   null (shuffled prov)   0.0745
+[2026-09-07 13:06:24] corr INFO:   VERDICT                COHERENT
+[2026-09-07 13:06:24] corr INFO: ================================================================
+[2026-09-07 13:06:24] corr INFO: STEP 3  ORTHOGONALITY AND SIGNAL
+[2026-09-07 13:06:24] corr INFO:   AUROC distance channel      0.9533
+[2026-09-07 13:06:24] corr INFO:   AUROC compositional channel 0.7111
+[2026-09-07 13:06:24] corr INFO:   corr(distance, comp)        0.3059   orthogonal enough
+[2026-09-07 13:06:24] corr INFO:   per defect type:
+[2026-09-07 13:06:24] corr INFO:     defect                      n  outlier_frac  median_disp
+[2026-09-07 13:06:24] corr INFO:     bent_wire                   7        0.0157         0.43
+[2026-09-07 13:06:24] corr INFO:     cable_swap                  5        0.0321         0.60
+[2026-09-07 13:06:24] corr INFO:     combined                    2        0.0196         0.50
+[2026-09-07 13:06:24] corr INFO:     cut_inner_insulation        7        0.0135         0.43
+[2026-09-07 13:06:24] corr INFO:     cut_outer_insulation        7        0.0351         0.86
+[2026-09-07 13:06:24] corr INFO:     good                       30        0.0057         0.27
+[2026-09-07 13:06:24] corr INFO:     missing_cable               7        0.0197         0.57
+[2026-09-07 13:06:24] corr INFO:     missing_wire                5        0.0123         0.20
+[2026-09-07 13:06:24] corr INFO:     poke_insulation             5        0.0021         0.60
+[2026-09-07 13:06:24] corr INFO: wrote /tmp/claude-1000/-home-owais-spade/c4ac1c60-b9f0-4687-bdcb-9726458be88a/scratchpad/smoke.json
